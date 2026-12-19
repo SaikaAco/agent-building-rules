@@ -1,14 +1,25 @@
 # Agent Building Rules
 
-These nine rules apply to new projects that adopt them and to later work on those projects. Do not retrofit an existing project without its owner’s agreement. The **project owner** is the person or team authorized to approve scope and releases. The **coordinator** maintains shared records and verifies outcomes. An **executor** works on one assigned ticket in a fresh context. One person can coordinate a project and also do the work.
+The **project owner** is the person or team authorized to approve scope and releases. The **coordinator** maintains shared records and verifies outcomes. An **executor** works on one assigned ticket in a fresh context. One person can coordinate a project and also do the work.
 
 ## BR-01: Project Foundation and Development Tracking
 
+**BR-01–09 apply to all build and development work in every profile and directory.** Apply the relevant rules to the work being done now, including changes to existing projects, prototypes, scripts, tests, reviews and handoffs. Use the current rules at setup, before implementation, at each ticket boundary and on resumption or handoff. Pass the relevant rule text and scope to each fresh executor, not prior ticket chat.
+
+New projects and projects already using BR-01 keep the records below. For other existing projects, use their own records for current work. Do not backfill history or restructure a repository merely to adopt these rules. A standalone task does not need a new project. Preserve existing instructions and permissions; resolve material conflicts before proceeding.
+
 Keep enough context in the project folder for another authorized developer, agent or IDE to understand the project, recover its current state and continue without the original conversation.
 
-### Start with project instructions and four project records
+### Planning and execution authority
 
-Before implementation, create or reuse a mandatory `AGENTS.md` at the project root alongside the four records below. Keep it short: it holds project-specific instructions and exceptional design constraints (BR-02), not a fifth tracker. Point agents to the four records and the ticket handoff procedure (BR-03). Preserve existing instructions and records.
+A plan grants no authority by itself.
+
+- **Plan only:** inspect permitted sources read-only, deliver the plan and stop. Answer in chat unless a file is requested. If so, write only the requested plan at the agreed location. A plan request alone does not authorize project setup, implementation, tests, delegation, ticket creation, commits or publication. Separately authorized actions remain permitted.
+- **Implementation authorized:** plan as needed and proceed within scope. Finishing a plan is not a new approval gate. Pause for an explicit checkpoint, a material decision that belongs to the user or a safety or permission boundary.
+
+### Project setup: instructions and four project records
+
+For new projects and projects already using these records, create or reuse a mandatory `AGENTS.md` at the project root alongside the four records below before implementation. Keep it short: it holds project-specific instructions and exceptional design constraints (BR-02), not a fifth tracker. Point agents to the four records and the ticket handoff procedure (BR-03). Preserve existing instructions and records.
 
 Create or reuse these four Markdown files at the project root at the same time. Fill in what is known and label open questions. Keep decisions, plans, assignments and progress inside the project folder. Use stable, searchable IDs and relative links.
 
@@ -56,6 +67,10 @@ Preserve required legal notices, functional tool directives and published API co
 ## BR-03: Ticket-Level Context Isolation
 
 Each ticket starts in a fresh working context. A ticket, not each step or milestone, is the reset boundary. Use a separate fresh context for unrelated projects as well.
+
+**Before creating a large or sealed working copy,** decide what must survive and keep it with the project or service that owns it. Check how the copy could be retired without weakening isolation. If no supported method exists, avoid the copy when safe or plan to retain it.
+
+**At handoff,** use existing evidence to check dependencies this work introduced or changed. Can the owner use, maintain and recover the result without the temporary folder? A path in a log alone is not a dependency. If a required input exists only there, or its role is unclear, protect it and keep the affected work open. Never move, hide or delete files to check.
 
 1. **Record the actual state before resetting.** Close a ticket only after verifying its outcome. If interrupted, preserve current work and keep unfinished work open. Record the result, evidence, dependencies and decisions in the appropriate project files. Refresh the `TASK.md` index and `TODO.md` active pointers. Update the plan, feature map and project instructions where they have changed. Preserve restrictions and ownership; keep permission records in their authorized location.
 2. **End the departing ticket's working context.** Use a clean context or fresh session for the next ticket. Do not carry over transcripts, compressed recaps, scratch reasoning or old tool output. Compression is not a reset. In parallel work, leave unrelated workers intact. If the current environment cannot provide a clean context, leave the handoff on disk and start the next ticket only in a fresh session. A reset neither deletes history nor grants permission.
@@ -110,25 +125,25 @@ Illustrative evidence: `F-04 | candidate 3, staging | expected IDs 12 and 19 onl
 
 1. **Reproduce first.** Trigger the reported failure through the original interface under the relevant conditions. If necessary, narrow the trigger or instrument the actual path. Label simulated inputs and distinguish them from the original observation. If reproduction is blocked, record the gap; do not ship a speculative fix. Connect every change to observed evidence. Back out only your own unsupported changes when safe and authorized.
 2. **Eliminate competing explanations.** When several causes fit, choose the lowest-cost observation that best separates them. Check that the observation itself is reliable. Use runtime evidence to eliminate alternatives and confirm the mechanism before changing the implementation.
-3. **Fix the first wrong decision.** If the triggering state is valid, fix its handling. If it should never exist, correct what produced it. Do not mask the cause with a guard, retry, clamp or swallowed error. If the causal repair exceeds the ticket, surface the scope decision rather than substituting a workaround.
-4. **Check related paths; keep repairs in scope.** Once the cause is confirmed, inspect directly related paths. Distinguish a shared cause from independent copies of a defect and from similar code with different intended behavior. Fix confirmed defects only within authorized scope. Record confirmed out-of-scope defects and evidence in `TASK.md` for prioritization, not as authorized work. If one blocks the ticket outcome, flag the dependency and resolve scope before continuing affected work. Do not turn this check into a repository-wide audit or unrelated refactor.
+3. **Find the first wrong decision.** Before choosing a repair, identify the condition that allowed the failure. Is it isolated, or can the same design produce it elsewhere? If the triggering state is valid, fix its handling. If it should never exist, correct what produced it. Do not mask the cause with a guard, retry, clamp or swallowed error. If the causal repair exceeds the ticket, surface the scope decision rather than substituting a workaround.
+4. **Check related paths; keep repairs in scope.** Once the cause is confirmed, inspect directly related paths before selecting the repair. Apply BR-07 on the first occurrence. Distinguish a shared cause from independent copies of a defect and from similar code with different intended behavior. Fix confirmed defects only within authorized scope. Record confirmed out-of-scope defects and evidence in `TASK.md` for prioritization, not as authorized work. If one blocks the ticket outcome, flag the dependency and resolve scope before continuing affected work. Do not turn this check into a repository-wide audit or unrelated refactor.
 5. **Challenge a repeated premise.** If two fixes sharing an assumption fail the same check, stop. Before another fix, write the assumption in one sentence in the ticket's `TASK.md` entry. Name what would look different if it were false, make that observation and record the result. Revise the explanation if contradicted. This does not authorize a second attempt or relax earlier stop and retry requirements.
 6. **Prove the repair.** Repeat the original failing action on the affected interface under equivalent conditions using the corrected artifact. Inspect the actual result against the requirement and record before/after evidence under BR-04. Prefer a reproducible check when practical. A build, unit test, cached result, agent report, different interface or inconclusive run cannot establish that the reported bug is fixed.
 
 ## BR-06: Data Models and Trust Boundaries
 
 - **Model data first.** Before writing logic, identify the authoritative schema, valid states and main read, write and transformation paths. Choose a representation that fits those paths. Derive types from the schema where available rather than maintaining parallel definitions.
-- **Prevent invalid states.** Use distinct types for values with different meanings, even when stored alike. Model mutually exclusive states as alternatives and require each state's necessary data. For example, a completed task must carry its completion evidence.
+- **Prevent invalid states.** When confusing values could cause a material error, use distinct types or a checked interface that prevents or detects the mix-up. Different meanings alone do not require separate types. Model mutually exclusive states as alternatives and require each state's necessary data. For example, a completed task must carry its completion evidence.
 - **Validate at the boundary.** Parse and validate external inputs, including configuration, API payloads, CLI arguments and database rows, as they enter the trusted model. Handle errors there. Avoid repeating the same checks internally while those guarantees hold. Validate again when trust or the relevant guarantees change.
 
 ## BR-07: Subtract Before Adding
 
-First ask whether simplifying an existing path or giving a repeated decision one authoritative source solves the problem. Prefer the smallest change that meets observed requirements. Avoid speculative abstractions, validators and fallback paths. For bugs, minimize the change that corrects the cause, not the line count of a workaround. Stay within the authorized scope and preserve required safeguards.
+Before choosing a repair, ask whether removing an unnecessary path or giving a shared decision one authoritative source would prevent recurrence. Compare that option with a local correction when they differ. Weigh the risk left behind against the risk of changing working behavior, including migration, compatibility, verification and recovery. For comparable risk, prefer the simpler design to operate and maintain. Avoid unrelated edits and speculative abstractions, validators or fallbacks. Stay within the authorized scope and preserve required safeguards.
 
 ## BR-08: Enforce Repeatable Decisions in the Codebase
 
 - **Prefer deterministic enforcement.** Where software can reliably decide whether a rule holds, prefer a type, constrained API, formatter, lint rule or existing automated check to repeated prompts. Choose the simplest effective option whose benefit justifies its maintenance cost. Reuse project tooling before adding machinery.
-- **Act on the second correction.** When the same correction is needed twice, identify why the mistake remains possible. If a proportionate structural fix is available and authorized, implement it at the decision point. Verify it rejects the mistake and permits valid behavior before retiring redundant local guidance. If judgment is essential, retain one concise instruction with a failure example. If enforcement exceeds the ticket, record the proposal instead of expanding scope. Preserve required project records and standing rules.
+- **Reassess on recurrence.** Do not wait for a second failure to consider prevention. If the same correction is needed twice, reassess why the mistake remains possible. If a proportionate structural fix is available and authorized, implement it at the decision point. Verify it rejects the mistake and permits valid behavior before retiring redundant local guidance. If judgment is essential, retain one concise instruction with a failure example. If enforcement exceeds the ticket, record the proposal instead of expanding scope. Preserve required project records and standing rules.
 
 ## BR-09: Release Authority and Recovery
 

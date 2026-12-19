@@ -13,11 +13,11 @@ The rules put those answers in the project. One coordinator maintains the shared
 ## Quick start
 
 1. Read [BUILDING_RULES.md](BUILDING_RULES.md) and decide whether the conventions fit your project. In particular, BR-02 is deliberately strict about explanatory code comments.
-2. For a new project, place the reviewed rulebook at the project root. Add the following paragraph to `AGENTS.md` or your coding agent’s equivalent project instructions. Preserve existing guidance. If your tool does not discover instructions automatically, give it the paragraph directly.
+2. Once adopted, apply the relevant rules to current work across projects, including maintenance, scripts and reviews. Point to one reviewed copy. With the owner's permission, include the following paragraph in `AGENTS.md` or your coding agent’s equivalent project instructions, adjusting the path. Preserve existing guidance. You can also give the paragraph directly to the agent.
 
    > Read and apply `BUILDING_RULES.md` at setup, before implementation, at ticket boundaries, and when resuming or handing off work. Use the project records to identify the current authorized ticket. Give each executor a fresh context with the applicable rules, scope, and acceptance criteria, without prior ticket chat. Ask the project owner if authority is unclear.
 
-3. Start with one real feature. Describe what a user should be able to do, how you will check it, and what is out of scope. Create or reuse the four records below before implementation.
+3. **Plan only?** Return the requested plan and stop. **Implementation authorized?** Define the user outcome, how you will check it and what is out of scope. Use the existing tracker for an established project. No history import, repository conversion or project setup for a standalone task. New projects and projects already using BR-01 create or reuse the four records below before implementation.
 
 | File | What to put there |
 | --- | --- |
@@ -54,6 +54,19 @@ A useful handoff to the second executor fits in a few lines:
 > The API contract and evidence are in `TASK.md` under T-21. Your scope is T-22 only. Connect the filter and download controls without changing the API. Select **Paid** in the UI, download the CSV, and verify exactly `12` and `19`. Switch to **Unpaid** and verify only `23`. Record observed results and any blocker. Do not deploy.
 
 The second download catches a stale filter. The unpaid row also catches a substring match: `unpaid` contains `paid`. A passing API test alone would miss a button that always sends the previous selection.
+
+## Using or updating the rulebook
+
+The Markdown file is the entire component. Read it directly, or select `development` in the [Hermes Harness Lab starter](https://github.com/SaikaAco/hermes-harness-lab). No Hermes installation is required. Review changes before switching references to a newer revision. To stop using it, withdraw only the reference you added, with permission; keep project history and independent safety requirements.
+
+**Maintainers only:** `BUILDING_RULES.md` is a generated public edition. With Python 3.11+ and an authorized, reviewed source in the annotated format, run from this repository:
+
+```sh
+python3 -I -B scripts/render_rules.py path/to/approved-rules.md
+python3 -I -B scripts/render_rules.py path/to/approved-rules.md --check
+```
+
+The first command prints the portable rendering for local review. The second checks byte equality against the checked-in edition without printing the source. Neither edits files. The renderer normalizes headings, approval annotations, roles and examples; it is **not** a general privacy filter. Inspect the source and resulting changes for disclosure and rights before updating the public file. Recheck after edits. Consumers need neither the annotated source nor the renderer.
 
 ## Acknowledgments
 
