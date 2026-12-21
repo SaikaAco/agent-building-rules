@@ -26,7 +26,11 @@ The rules put those answers in the project. One coordinator maintains the shared
 | `TODO.md` | Open work, owner, next action, and links to the relevant milestones |
 | `TASK.md` | A short index, then the history of decisions, assignments, handoffs, and evidence |
 
-`AGENTS.md` holds project instructions, not another task list. No plugin or service is required. These documents guide people and agents; they do not enforce isolation, grant permissions, or run tests.
+Keep `AGENTS.md` for lasting instructions. Record progress in `TASK.md` and open work in `TODO.md`. A routine handoff does not require changing project instructions.
+
+**One plan and one implementation do not mean two messages.** If verification finds a defect within the agreed scope, correct the cause and recheck it in the same ticket. An estimate is not an approval limit. An explicit budget or safety boundary still applies.
+
+No plugin or service is required. These documents guide people and agents; they do not enforce isolation, grant permissions, or run tests.
 
 ## The nine rules
 

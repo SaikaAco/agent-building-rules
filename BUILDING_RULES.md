@@ -19,7 +19,11 @@ A plan grants no authority by itself.
 
 ### Project setup: instructions and four project records
 
-For new projects and projects already using these records, create or reuse a mandatory `AGENTS.md` at the project root alongside the four records below before implementation. Keep it short: it holds project-specific instructions and exceptional design constraints (BR-02), not a fifth tracker. Point agents to the four records and the ticket handoff procedure (BR-03). Preserve existing instructions and records.
+For new projects and projects already using these records, create or reuse a short `AGENTS.md` at the project root before implementation. Point to the four records below and the ticket handoff procedure (BR-03). Preserve existing instructions and records.
+
+**Read at handoff; edit only for a lasting change.** Change `AGENTS.md` only when a standing project instruction, essential reference or exceptional design constraint (BR-02) is new, has changed or is wrong. Ask: what would a future contributor get wrong without it? Keep shared rules at their source. Link to detailed procedures and state when they are required.
+
+Keep the current phase, assignments, temporary workarounds and results in the project records, not `AGENTS.md`. One-time approvals stay in their authorized records. A bug or correction alone is not a new instruction: fix the cause first (BR-05, BR-08).
 
 Create or reuse these four Markdown files at the project root at the same time. Fill in what is known and label open questions. Keep decisions, plans, assignments and progress inside the project folder. Use stable, searchable IDs and relative links.
 
@@ -36,9 +40,10 @@ When multiple tickets deliver one capability, use `FEATURE_MAP.md` to define the
 
 ### Connect planning to work
 
-- **Direct planning:** put the plan in `GRAND_PLAN.md`. A small ticket’s execution plan can live in its `TASK.md` section. No separate spec or planning package is required.
-- **Specification-based planning (optional):** link the Grand Plan to the approved specification and related tickets. Give each ticket its own execution plan bounded by that ticket’s scope and acceptance criteria. Link existing documents rather than copying them. This rule does not authorize ticket publication or execution.
-- **Both routes:** break the ticket plan into small, checkable milestones. Register each once in `TASK.md` and export its unfinished entry to `TODO.md`. Reuse existing IDs. Keep the ticket until the ticket outcome itself is verified, even if only integration or acceptance remains.
+- **Direct:** plan in `GRAND_PLAN.md` or, for small tickets, `TASK.md`. No spec or package needed.
+- **Specification-based planning (optional):** link the Grand Plan to the approved specification and tickets. Don’t copy them. This grants no authority to publish or execute.
+- **Both:** one reviewed plan and one implementation per development ticket. Include diagnosed in-scope fixes and verification. Log small, checkable milestones once in `TASK.md`; reuse IDs in `TODO.md` for open work. Verify the outcome against acceptance criteria to close.
+- Base proposed restrictions on requirements, safety needs, verified limits or real budgets. Honor explicit limits. Never turn estimates or phase counts into approval gates. Advice is optional.
 
 ### Keep one record of ownership
 
@@ -60,7 +65,7 @@ An active pointer reads: `[T-12-M2](TASK.md#t-12-m2) · Frontend developer · in
 
 Do not write explanatory comments in any code, including tests, scripts and examples. Do not use optional docstrings, banners, commented-out code or inline TODOs and FIXMEs as substitutes. Use names, structure, types and tests to make behavior clear. Track unfinished work in `TODO.md`.
 
-If a genuinely unusual design depends on a fact that cannot be recovered from the code, record it outside the code in a short **Design constraints** section of the project's `AGENTS.md`. Identify the affected behavior, the tempting change that would break it and why. Link to the relevant code or test. If an existing project document explains it or the explanation is substantial, keep the detail in the appropriate project document and link to it. Do not narrate the implementation.
+If an unusual design depends on a fact that future contributors need but cannot recover from the code, put it in a short **Design constraints** section of the project's `AGENTS.md`. Identify the affected behavior, the tempting change that would break it and why. Link to the relevant code or test. If an existing project document explains it or the explanation is substantial, keep the detail in the appropriate project document and link to it. Do not narrate the implementation.
 
 Preserve required legal notices, functional tool directives and published API contracts. Before removing an existing explanation, preserve any otherwise-lost constraint in the project record. Do not sweep untouched files. Include this rule in coding and review handoffs. Check added, edited and deleted comments in the diff; fix and recheck violations before acceptance.
 
@@ -72,7 +77,7 @@ Each ticket starts in a fresh working context. A ticket, not each step or milest
 
 **At handoff,** use existing evidence to check dependencies this work introduced or changed. Can the owner use, maintain and recover the result without the temporary folder? A path in a log alone is not a dependency. If a required input exists only there, or its role is unclear, protect it and keep the affected work open. Never move, hide or delete files to check.
 
-1. **Record the actual state before resetting.** Close a ticket only after verifying its outcome. If interrupted, preserve current work and keep unfinished work open. Record the result, evidence, dependencies and decisions in the appropriate project files. Refresh the `TASK.md` index and `TODO.md` active pointers. Update the plan, feature map and project instructions where they have changed. Preserve restrictions and ownership; keep permission records in their authorized location.
+1. **Record the actual state before resetting.** Close a ticket only after verifying its outcome. If interrupted, preserve current work and keep unfinished work open. Record the result, evidence, dependencies and decisions in the appropriate project files. Refresh the `TASK.md` index and `TODO.md` active pointers. Update the plan and feature map as needed. Leave `AGENTS.md` unchanged unless BR-01 calls for an edit. Preserve restrictions and ownership; keep permission records in their authorized location.
 2. **End the departing ticket's working context.** Use a clean context or fresh session for the next ticket. Do not carry over transcripts, compressed recaps, scratch reasoning or old tool output. Compression is not a reset. In parallel work, leave unrelated workers intact. If the current environment cannot provide a clean context, leave the handoff on disk and start the next ticket only in a fresh session. A reset neither deletes history nor grants permission.
 3. **Reload the baseline in order.** Read the applicable global harness rules, then the project's `AGENTS.md`, `GRAND_PLAN.md`, `FEATURE_MAP.md`, `TODO.md` and `TASK.md`. Use the `TASK.md` index and relevant linked entries, not the full archive.
 4. **Start only the next authorized ticket.** Now read that ticket's execution plan, whether in `TASK.md` or a linked document. Follow only the relevant specification, code, tests and evidence needed to execute it. Do not preload other ticket plans.
