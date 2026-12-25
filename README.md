@@ -63,14 +63,16 @@ The second download catches a stale filter. The unpaid row also catches a substr
 
 The Markdown file is the entire component. Read it directly, or select `development` in the [Hermes Harness Lab starter](https://github.com/SaikaAco/hermes-harness-lab). No Hermes installation is required. Review changes before switching references to a newer revision. To stop using it, withdraw only the reference you added, with permission; keep project history and independent safety requirements.
 
-**Maintainers only:** `BUILDING_RULES.md` is a generated public edition. With Python 3.11+ and an authorized, reviewed source in the annotated format, run from this repository:
+**Maintainers only:** `BUILDING_RULES.md` is a generated public edition. With Python 3.11+ and an authorized, reviewed source, run from this repository. Replace `OWNER_NAME` with the exact name used in the source’s decision clauses.
 
 ```sh
-python3 -I -B scripts/render_rules.py path/to/approved-rules.md
-python3 -I -B scripts/render_rules.py path/to/approved-rules.md --check
+python3 -I -B scripts/render_rules.py path/to/approved-rules.md --owner "OWNER_NAME"
+python3 -I -B scripts/render_rules.py path/to/approved-rules.md --owner "OWNER_NAME" --check
 ```
 
-The first command prints the portable rendering for local review. The second checks byte equality against the checked-in edition without printing the source. Neither edits files. The renderer normalizes headings, approval annotations, roles and examples; it is **not** a general privacy filter. Inspect the source and resulting changes for disclosure and rights before updating the public file. Recheck after edits. Consumers need neither the annotated source nor the renderer.
+The first command prints the portable edition for review. The second checks byte equality with the checked-in edition without printing the source. Neither edits files. Older sources with a complete set of matching approval notices still work without `--owner`. Partial notices or conflicting owner names are rejected.
+
+The renderer normalizes headings, roles and examples; it is **not** a general privacy filter. Inspect the source and resulting changes for disclosure and rights before updating the public file. Recheck after edits. Consumers need neither the private source nor the renderer.
 
 ## Acknowledgments
 

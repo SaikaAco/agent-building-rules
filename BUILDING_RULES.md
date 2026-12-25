@@ -31,8 +31,8 @@ Create or reuse these four Markdown files at the project root at the same time. 
 |---|---|---|
 | `GRAND_PLAN.md` | What are we building, why, and in what order? | Intended outcome, scope and exclusions, phases, dependencies, success criteria, and links to relevant features and any detailed plans. |
 | `FEATURE_MAP.md` | What can a user or caller do, and where is it implemented? | One entry per capability. Connect the action and expected behavior to the entry point, frontend, backend, data, checks and related tickets, where applicable. Identify planned parts separately from existing ones. |
-| `TODO.md` | What work remains, and who owns it? | Open tickets with their unfinished milestones. Show state, current owner or unassigned, next step or blocker, and a link to each milestone in `TASK.md`. No completed rows or assignment history. |
-| `TASK.md` | Where are we now, and how did we get here? | A short progress index, then the permanent record of every ticket and milestone, including open and finished work, assignments, decisions, blockers, handoffs, outcomes and verification evidence. |
+| `TODO.md` | What work remains, and who owns it? | Open milestones by ticket: link to `TASK.md`, owner or unassigned, status and next step or blocker. No completed rows or history. |
+| `TASK.md` | Where are we now, and how did we get here? | A short project index and the permanent record of each ticket and milestone: assignments, material progress, decisions, handoffs, outcomes and verification evidence. |
 
 Update the plan when direction changes. Update the feature map when behavior or implementation changes. Start from a capability, not a directory. For example, **Export filtered orders** connects the Export button, selected filters, export handler, order query and a check that the CSV contains only matching orders. A CLI or API can be the entry point instead of a screen.
 
@@ -47,25 +47,27 @@ When multiple tickets deliver one capability, use `FEATURE_MAP.md` to define the
 
 ### Keep one record of ownership
 
-`TASK.md` is authoritative for work history and current assignments. `TODO.md` is the short working view, not a second record to maintain independently. No separate assignment file.
+`TASK.md` is authoritative for work history and assignments. `TODO.md` shows open work. No separate assignment file.
 
-1. At the top of `TASK.md`, show **current phase · last verified result · active milestones by ticket · blockers · next action · relevant features**. Link directly to stable ID-only headings. Keep the ID even when the title or owner changes. Link features, specifications (when used), tickets and milestones with project-relative paths.
+Start each active milestone with its current state and next step. Link to existing durable records for routine attempts and batch progress. If only those details change, update their source alone. Without a durable source, keep necessary history below the current state in `TASK.md`.
+
+1. At the top of `TASK.md`, show **current phase · last verified result · active milestones by ticket · blockers · next action · relevant features**. Use project-relative links to stable ID-only headings. Keep IDs when titles or owners change.
 2. Before parallel work starts, name one coordinator to update the shared records. Record each assignment under its milestone: owner, scope, expected result and dependencies. Split independently owned work into separate milestones. Give overlapping edits one owner or sequence them. Workers return results and evidence to the coordinator.
-3. Record changes in `TASK.md` first, then refresh its index and the affected `TODO.md` rows in the same update. Preserve previous owners and reasons for handoffs. A worker report alone is not acceptance. Keep blocked and review work visible until resolved.
+3. Record material progress, decisions, blockers and ownership changes in `TASK.md` first. In the same update, refresh only affected index entries and `TODO.md` rows. Preserve prior owners and handoff reasons. A worker report alone is not acceptance. Keep blocked and review work visible until resolved.
 4. On verification, record the result and evidence, then remove the active row. Completed assignments live only in `TASK.md`. Record cancellation with its reason, not as success. If reopened, restore the row under the same ID and preserve the earlier outcome.
-5. On handoff, start at the `TASK.md` index. Follow the milestone to its ticket plan and feature. If interrupted updates left the files inconsistent, reconcile against the record and actual work before resuming. Never infer that a process is running from an owner label.
+5. When reading `TASK.md`, start at its index. Follow the milestone to its ticket plan and feature. If interrupted updates left the files inconsistent, reconcile against the record and actual work before resuming. Never infer that a process is running from an owner label.
 
 ### Example handoff (illustrative)
 
 **Feature F-04 · Export filtered orders → ticket T-12.** The `TASK.md` index links to `T-12-M1` (API verified), `T-12-M2` (the frontend developer owns the UI) and `T-12-M3` (integration blocked on M2). Only M2 and M3 appear under T-12 in `TODO.md`.
 
-An active pointer reads: `[T-12-M2](TASK.md#t-12-m2) · Frontend developer · in review · confirm selected filters reach the API`. Its destination is the heading `### T-12-M2`. When M2 passes, retain its evidence and owner there, remove the M2 row and mark M3 ready if all dependencies are satisfied. A new collaborator can now see why M3 is next without reading the conversation.
+`[T-12-M2](TASK.md#t-12-m2) · Frontend developer · in review · confirm selected filters reach the API` points to `### T-12-M2`. Routine checks stay in the linked results. When M2 passes, retain its evidence and owner there, remove its row and mark M3 ready if all dependencies are satisfied.
 
 ## BR-02: Comment-Free Code
 
 Do not write explanatory comments in any code, including tests, scripts and examples. Do not use optional docstrings, banners, commented-out code or inline TODOs and FIXMEs as substitutes. Use names, structure, types and tests to make behavior clear. Track unfinished work in `TODO.md`.
 
-If an unusual design depends on a fact that future contributors need but cannot recover from the code, put it in a short **Design constraints** section of the project's `AGENTS.md`. Identify the affected behavior, the tempting change that would break it and why. Link to the relevant code or test. If an existing project document explains it or the explanation is substantial, keep the detail in the appropriate project document and link to it. Do not narrate the implementation.
+Do not transfer unnecessary explanations from code into documentation. Prefer expressing constraints through code, types and tests. Preserve only otherwise-unrecoverable facts that materially affect future engineering decisions, in the most relevant existing project record. Distinguish historical rationale from active requirements. Reserve `AGENTS.md` for essential standing instructions.
 
 Preserve required legal notices, functional tool directives and published API contracts. Before removing an existing explanation, preserve any otherwise-lost constraint in the project record. Do not sweep untouched files. Include this rule in coding and review handoffs. Check added, edited and deleted comments in the diff; fix and recheck violations before acceptance.
 
@@ -77,9 +79,9 @@ Each ticket starts in a fresh working context. A ticket, not each step or milest
 
 **At handoff,** use existing evidence to check dependencies this work introduced or changed. Can the owner use, maintain and recover the result without the temporary folder? A path in a log alone is not a dependency. If a required input exists only there, or its role is unclear, protect it and keep the affected work open. Never move, hide or delete files to check.
 
-1. **Record the actual state before resetting.** Close a ticket only after verifying its outcome. If interrupted, preserve current work and keep unfinished work open. Record the result, evidence, dependencies and decisions in the appropriate project files. Refresh the `TASK.md` index and `TODO.md` active pointers. Update the plan and feature map as needed. Leave `AGENTS.md` unchanged unless BR-01 calls for an edit. Preserve restrictions and ownership; keep permission records in their authorized location.
+1. **Record the actual state before resetting.** Update project records according to BR-01. Close a ticket only after verifying its outcome. If interrupted, preserve current work and keep unfinished work open. Preserve evidence, dependencies, decisions, restrictions and ownership. Keep permission records in their authorized location.
 2. **End the departing ticket's working context.** Use a clean context or fresh session for the next ticket. Do not carry over transcripts, compressed recaps, scratch reasoning or old tool output. Compression is not a reset. In parallel work, leave unrelated workers intact. If the current environment cannot provide a clean context, leave the handoff on disk and start the next ticket only in a fresh session. A reset neither deletes history nor grants permission.
-3. **Reload the baseline in order.** Read the applicable global harness rules, then the project's `AGENTS.md`, `GRAND_PLAN.md`, `FEATURE_MAP.md`, `TODO.md` and `TASK.md`. Use the `TASK.md` index and relevant linked entries, not the full archive.
+3. **Reload the baseline in order.** Read the applicable global harness rules, then the project's `AGENTS.md`, `GRAND_PLAN.md`, `FEATURE_MAP.md`, `TODO.md` and `TASK.md`. Read the `TASK.md` index, current milestone state and relevant evidence, not the full history.
 4. **Start only the next authorized ticket.** Now read that ticket's execution plan, whether in `TASK.md` or a linked document. Follow only the relevant specification, code, tests and evidence needed to execute it. Do not preload other ticket plans.
 5. **Repair missing context at its source.** If the agent needs an earlier conversation to know what to do, identify the missing fact, decision or link. Verify it from the appropriate source and fix the owning document. If a material decision remains unclear, ask for that decision before proceeding with affected work. Do not solve the gap by importing the previous session.
 
@@ -128,12 +130,12 @@ Illustrative evidence: `F-04 | candidate 3, staging | expected IDs 12 and 19 onl
 
 ## BR-05: Evidence-Based Debugging
 
-1. **Reproduce first.** Trigger the reported failure through the original interface under the relevant conditions. If necessary, narrow the trigger or instrument the actual path. Label simulated inputs and distinguish them from the original observation. If reproduction is blocked, record the gap; do not ship a speculative fix. Connect every change to observed evidence. Back out only your own unsupported changes when safe and authorized.
+1. **Establish the failure.** Inspect the strongest available evidence of the reported behavior and its conditions. Reuse reliable observations when they establish the failure. Reproduce or instrument the original path when needed to resolve a material uncertainty. Do not recreate harmful, irreversible or costly effects merely to obtain evidence already available. Distinguish simulations from original observations. If the failure cannot be established, record the gap; do not ship a speculative fix. Back out only your own unsupported changes when safe and authorized.
 2. **Eliminate competing explanations.** When several causes fit, choose the lowest-cost observation that best separates them. Check that the observation itself is reliable. Use runtime evidence to eliminate alternatives and confirm the mechanism before changing the implementation.
 3. **Find the first wrong decision.** Before choosing a repair, identify the condition that allowed the failure. Is it isolated, or can the same design produce it elsewhere? If the triggering state is valid, fix its handling. If it should never exist, correct what produced it. Do not mask the cause with a guard, retry, clamp or swallowed error. If the causal repair exceeds the ticket, surface the scope decision rather than substituting a workaround.
 4. **Check related paths; keep repairs in scope.** Once the cause is confirmed, inspect directly related paths before selecting the repair. Apply BR-07 on the first occurrence. Distinguish a shared cause from independent copies of a defect and from similar code with different intended behavior. Fix confirmed defects only within authorized scope. Record confirmed out-of-scope defects and evidence in `TASK.md` for prioritization, not as authorized work. If one blocks the ticket outcome, flag the dependency and resolve scope before continuing affected work. Do not turn this check into a repository-wide audit or unrelated refactor.
 5. **Challenge a repeated premise.** If two fixes sharing an assumption fail the same check, stop. Before another fix, write the assumption in one sentence in the ticket's `TASK.md` entry. Name what would look different if it were false, make that observation and record the result. Revise the explanation if contradicted. This does not authorize a second attempt or relax earlier stop and retry requirements.
-6. **Prove the repair.** Repeat the original failing action on the affected interface under equivalent conditions using the corrected artifact. Inspect the actual result against the requirement and record before/after evidence under BR-04. Prefer a reproducible check when practical. A build, unit test, cached result, agent report, different interface or inconclusive run cannot establish that the reported bug is fixed.
+6. **Prove the repair.** Verify the corrected behavior through the affected interface under equivalent relevant conditions. If repeating the original action is unsafe, irreversible or unauthorized, use an authorized equivalent that exercises the same failure mechanism. State what it cannot establish and keep unverified outcomes open. Record before/after evidence under BR-04. A build, cached result, agent report or unrelated test cannot establish that the reported bug is fixed.
 
 ## BR-06: Data Models and Trust Boundaries
 
@@ -142,6 +144,8 @@ Illustrative evidence: `F-04 | candidate 3, staging | expected IDs 12 and 19 onl
 - **Validate at the boundary.** Parse and validate external inputs, including configuration, API payloads, CLI arguments and database rows, as they enter the trusted model. Handle errors there. Avoid repeating the same checks internally while those guarantees hold. Validate again when trust or the relevant guarantees change.
 
 ## BR-07: Subtract Before Adding
+
+Before adding a mechanism, ask whether the same required outcome can be achieved by eliminating unnecessary work, reusing existing capabilities or simplifying the design. Compare the ongoing cost of each approach, not just the effort to build it. Preserve user requirements and required safeguards.
 
 Before choosing a repair, ask whether removing an unnecessary path or giving a shared decision one authoritative source would prevent recurrence. Compare that option with a local correction when they differ. Weigh the risk left behind against the risk of changing working behavior, including migration, compatibility, verification and recovery. For comparable risk, prefer the simpler design to operate and maintain. Avoid unrelated edits and speculative abstractions, validators or fallbacks. Stay within the authorized scope and preserve required safeguards.
 
